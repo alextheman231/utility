@@ -1,5 +1,7 @@
 import type { SortDirection } from "src/root/types/SortDirection";
 
+import Decimal from "decimal.js";
+
 import VersionNumber from "src/root/types/VersionNumber";
 
 type SortFunction<ItemType> = (first: ItemType, second: ItemType) => number;
@@ -15,7 +17,7 @@ type SortFunction<ItemType> = (first: ItemType, second: ItemType) => number;
  *
  * @returns A function to pass into the `.sort()` or `.toSorted()` methods on arrays.
  */
-function sortBy<ItemType, SortValue extends string | number | Date | VersionNumber>(
+function sortBy<ItemType, SortValue extends string | number | Date | VersionNumber | Decimal>(
   selector: (item: ItemType) => SortValue,
   direction: SortDirection = "asc",
 ): SortFunction<ItemType> {
@@ -35,6 +37,18 @@ function sortBy<ItemType, SortValue extends string | number | Date | VersionNumb
         return VersionNumber.compare(firstValue, secondValue);
       }
       return VersionNumber.compare(secondValue, firstValue);
+    }
+
+    if (firstValue instanceof Decimal && secondValue instanceof Decimal) {
+      if (!firstValue.eq(secondValue)) {
+        return direction === "asc"
+          ? firstValue.lessThan(secondValue)
+            ? -1
+            : 1
+          : firstValue.greaterThan(secondValue)
+            ? -1
+            : 1;
+      }
     }
 
     if (firstValue < secondValue) {

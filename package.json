@@ -69,6 +69,7 @@
     "use-local-eslint-plugin": "pnpm run prepare-local-eslint-plugin && pnpm run lint"
   },
   "dependencies": {
+    "decimal.js": "10.6.0",
     "dotenv": "18.0.10",
     "execa": "10.2.1"
   },

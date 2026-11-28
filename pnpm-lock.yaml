@@ -188,6 +188,9 @@ importers:
 
   .:
     dependencies:
+      decimal.js:
+        specifier: 10.6.0
+        version: 10.6.0
       dotenv:
         specifier: 18.0.10
         version: 18.0.10
