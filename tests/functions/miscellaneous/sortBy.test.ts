@@ -1,5 +1,6 @@
 import type { SortDirection } from "src/root";
 
+import Decimal from "decimal.js";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { identity, sortBy, VersionNumber } from "src/root";
@@ -96,6 +97,28 @@ describe("sortBy", () => {
       new VersionNumber([2, 3, 4]),
       new VersionNumber([1, 2, 3]),
       new VersionNumber([1, 3, 5]),
+    ];
+
+    const sortedArray = initialArray.toSorted(sortBy(identity, direction));
+    expect(sortedArray).toEqual(expected);
+  });
+  test.each<[MessageSortDirection, SortDirection, Array<Decimal>]>([
+    [
+      "ascending",
+      "asc",
+      [new Decimal("1"), new Decimal("3"), new Decimal("4.20"), new Decimal("6.9")],
+    ],
+    [
+      "descending",
+      "desc",
+      [new Decimal("6.9"), new Decimal("4.20"), new Decimal("3"), new Decimal("1")],
+    ],
+  ])("Sorts decimals in %s order", (_, direction, expected) => {
+    const initialArray = [
+      new Decimal("4.20"),
+      new Decimal("1"),
+      new Decimal("6.9"),
+      new Decimal("3"),
     ];
 
     const sortedArray = initialArray.toSorted(sortBy(identity, direction));
