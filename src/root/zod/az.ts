@@ -1,3 +1,4 @@
+import type Decimal from "decimal.js";
 import type { ZodCoercedDate, ZodCoercedNumber, ZodType } from "zod";
 
 import type { VersionNumber } from "src/root/types";
@@ -8,6 +9,7 @@ import z from "zod";
 import { zodVersionNumber } from "src/root/types";
 import parseZodSchema from "src/root/zod/parseZodSchema";
 import parseZodSchemaAsync from "src/root/zod/parseZodSchemaAsync";
+import zodDecimal from "src/root/zod/zodDecimal";
 import zodFieldWrapper from "src/root/zod/zodFieldWrapper";
 
 export type AzParsingErrorHandler<ErrorType extends Error = DataError> =
@@ -24,6 +26,9 @@ const az = {
   },
   fieldDate: (): ZodCoercedDate<string | null> => {
     return z.coerce.date<string | null>();
+  },
+  decimal: (): ZodType<Decimal> => {
+    return zodDecimal;
   },
   with: <SchemaType extends ZodType>(schema: SchemaType) => {
     return {
