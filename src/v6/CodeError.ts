@@ -1,7 +1,11 @@
-import { containsKeys, normaliseIndents } from "src/root/functions";
+import type { ExpectErrorOptions } from "src/v6/checkCaughtError";
 
-export interface ExpectErrorOptions<ErrorCode extends string = string> {
-  expectedCode?: ErrorCode;
+import { containsKeys } from "src/root/functions";
+import checkCaughtError from "src/v6/checkCaughtError";
+
+export interface CodeErrorStatic<ErrorCode extends string = string> {
+  name: string;
+  check(input: unknown): input is CodeError<ErrorCode>;
 }
 
 /**
@@ -40,9 +44,7 @@ class CodeError<ErrorCode extends string = string> extends Error {
    *
    * @returns `true` if the input is a CodeError, and `false` otherwise. The type of the input will also be narrowed down to CodeError if `true`.
    */
-  public static check<ErrorCode extends string = string>(
-    input: unknown,
-  ): input is CodeError<ErrorCode> {
+  public static check(input: unknown): input is CodeError {
     if (input instanceof CodeError) {
       return true;
     }
@@ -52,26 +54,6 @@ class CodeError<ErrorCode extends string = string> extends Error {
       typeof input.message === "string" &&
       typeof input.code === "string"
     );
-  }
-  protected static checkCaughtError<ErrorCode extends string = string>(
-    this: typeof CodeError,
-    error: unknown,
-    options?: ExpectErrorOptions<ErrorCode>,
-  ): CodeError<ErrorCode> {
-    if (this.check<ErrorCode>(error)) {
-      if (options?.expectedCode && error.code !== options.expectedCode) {
-        throw new Error(
-          normaliseIndents`The error code on the thrown error does not match the expected error code.
-            
-            Expected: ${options.expectedCode}
-            Received: ${error.code}
-            `,
-          { cause: error },
-        );
-      }
-      return error;
-    }
-    throw error;
   }
   /**
    * Check a `CodeError` against its error code
@@ -103,14 +85,20 @@ class CodeError<ErrorCode extends string = string> extends Error {
    * @returns The `CodeError` that was thrown by the `errorFunction`
    */
   public static expectError<ErrorCode extends string = string>(
-    this: typeof CodeError,
+    this: CodeErrorStatic<ErrorCode>,
     errorFunction: () => unknown,
     options?: ExpectErrorOptions<ErrorCode>,
   ): CodeError<ErrorCode> {
     try {
       errorFunction();
     } catch (error) {
-      return this.checkCaughtError<ErrorCode>(error, options);
+      return checkCaughtError(
+        error,
+        (input) => {
+          return this.check(input);
+        },
+        options,
+      );
     }
     throw new Error(`Expected a ${this.name} to be thrown but none was thrown`);
   }
@@ -126,14 +114,20 @@ class CodeError<ErrorCode extends string = string> extends Error {
    * @returns The `CodeError` that was thrown by the `errorFunction`
    */
   public static async expectErrorAsync<ErrorCode extends string = string>(
-    this: typeof CodeError,
+    this: CodeErrorStatic<ErrorCode>,
     errorFunction: () => Promise<unknown>,
     options?: ExpectErrorOptions<ErrorCode>,
-  ): Promise<CodeError> {
+  ): Promise<CodeError<ErrorCode>> {
     try {
       await errorFunction();
     } catch (error) {
-      return this.checkCaughtError(error, options);
+      return checkCaughtError(
+        error,
+        (input) => {
+          return this.check(input);
+        },
+        options,
+      );
     }
     throw new Error(`Expected a ${this.name} to be thrown but none was thrown`);
   }

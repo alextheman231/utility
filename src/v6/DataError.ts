@@ -1,6 +1,7 @@
-import type { ExpectErrorOptions } from "src/v6/CodeError";
+import type { ExpectErrorOptions } from "src/v6/checkCaughtError";
 
 import { containsKeys, isNonNullableObject } from "src/root";
+import checkCaughtError from "src/v6/checkCaughtError";
 import CodeError from "src/v6/CodeError";
 
 /**
@@ -99,7 +100,19 @@ class DataError<
     errorFunction: () => unknown,
     options?: ExpectErrorOptions<ErrorCode>,
   ): DataError<DataType, ErrorCode> {
-    return super.expectError(errorFunction, options) as DataError<DataType, ErrorCode>;
+    try {
+      errorFunction();
+    } catch (error) {
+      return checkCaughtError<ErrorCode, DataError<DataType, ErrorCode>>(
+        error,
+        (input) => {
+          return this.check<DataType, ErrorCode>(input);
+        },
+        options,
+      );
+    }
+
+    throw new Error(`Expected a ${this.name} to be thrown but none was thrown`);
   }
   /**
    * Gets the thrown `DataError` from a given asynchronous function if one was thrown, and re-throws any other errors, or throws a default `DataError` if no error thrown.
@@ -119,7 +132,19 @@ class DataError<
     errorFunction: () => Promise<unknown>,
     options?: ExpectErrorOptions<ErrorCode>,
   ): Promise<DataError<DataType, ErrorCode>> {
-    return (await super.expectErrorAsync(errorFunction, options)) as DataError<DataType, ErrorCode>;
+    try {
+      await errorFunction();
+    } catch (error) {
+      return checkCaughtError<ErrorCode, DataError<DataType, ErrorCode>>(
+        error,
+        (input) => {
+          return this.check<DataType, ErrorCode>(input);
+        },
+        options,
+      );
+    }
+
+    throw new Error(`Expected a ${this.name} to be thrown but none was thrown`);
   }
 
   /**
