@@ -76,7 +76,7 @@
   "devDependencies": {
     "@alextheman/configs": "1.5.3",
     "@types/node": "26.6.11",
-    "alex-c-line": "2.19.0",
+    "alex-c-line": "2.19.1",
     "cross-env": "10.1.0",
     "dotenv-cli": "11.1.0",
     "globals": "17.14.0",
@@ -105,4 +105,3 @@
     "zod": ">=4.6.6"
   }
 }
-
