@@ -17,14 +17,14 @@ concurrency:
 
 jobs:
   package-ci:
-    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       node-version: 26
 
   actions-ci:
     permissions:
       contents: read
-    uses: alextheman231/github-actions/.github/workflows/actions-ci.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/actions-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
     secrets:
@@ -33,21 +33,21 @@ jobs:
   pyproject-ci:
     permissions:
       contents: read
-    uses: alextheman231/github-actions/.github/workflows/pyproject-ci.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/pyproject-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
 
   end-to-end-ci:
-    uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       node-version: 26
 
   secret-scan-ci:
     permissions:
       contents: read
-    uses: alextheman231/github-actions/.github/workflows/secret-scan-ci.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/secret-scan-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       github-push-before-sha: ${{ github.event.before }}
       github-push-base-sha: ${{ github.event.base_ref }}
