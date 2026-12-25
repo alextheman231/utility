@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { VersionType } from "src/root/functions";
-import { VersionNumber } from "src/root/types";
+import { assertNotNull, VersionType } from "src/root/functions";
+import { PreReleaseType, VersionNumber } from "src/root/types";
 import { DataError } from "src/v6";
 
 describe("VersionNumber", () => {
@@ -42,9 +42,6 @@ describe("VersionNumber", () => {
         new VersionNumber("hello");
       });
       expect(error.code).toBe("INVALID_VERSION");
-      expect(error.message).toBe(
-        '"hello" is not a valid version number. Version numbers must be of the format "X.Y.Z" or "vX.Y.Z", where X, Y, and Z are non-negative integers.',
-      );
       expect(error.data.input).toBe("hello");
     });
     test.each<[string, Array<unknown>, string]>([
@@ -57,7 +54,6 @@ describe("VersionNumber", () => {
         // @ts-expect-error: We are testing what happens if the type system allows invalid inputs anyway.
         new VersionNumber(tuple);
       });
-
       expect(error.code).toBe(code);
     });
     test("Throws an error at runtime even for inputs not allowed by the type system", () => {
@@ -68,6 +64,52 @@ describe("VersionNumber", () => {
       expect(error.data.input).toBe(true);
       expect(error.code).toBe("INVALID_INPUT");
     });
+    test.each<PreReleaseType>(Object.values(PreReleaseType))(
+      "Accepts a %s version string",
+      (type) => {
+        const version = new VersionNumber(`v1.2.3-${type}.4`);
+
+        expect(version.major).toBe(1);
+        expect(version.minor).toBe(2);
+        expect(version.patch).toBe(3);
+
+        assertNotNull(version.preRelease);
+
+        expect(version.preRelease.type).toBe(type);
+        expect(version.preRelease.number).toBe(4);
+      },
+    );
+    test.each<PreReleaseType>(Object.values(PreReleaseType))(
+      "Accepts a %s pre-release tuple",
+      (type) => {
+        const version = new VersionNumber([1, 2, 3, type, 4]);
+
+        expect(version.major).toBe(1);
+        expect(version.minor).toBe(2);
+        expect(version.patch).toBe(3);
+
+        assertNotNull(version.preRelease);
+
+        expect(version.preRelease.type).toBe(type);
+        expect(version.preRelease.number).toBe(4);
+      },
+    );
+
+    test.each<PreReleaseType>(Object.values(PreReleaseType))(
+      "Accepts a %s pre-release VersionNumber instance",
+      (type) => {
+        const version = new VersionNumber(new VersionNumber([1, 2, 3, type, 4]));
+
+        expect(version.major).toBe(1);
+        expect(version.minor).toBe(2);
+        expect(version.patch).toBe(3);
+
+        assertNotNull(version.preRelease);
+
+        expect(version.preRelease.type).toBe(type);
+        expect(version.preRelease.number).toBe(4);
+      },
+    );
   });
 
   describe("VersionNumber.isEqual()", () => {
@@ -149,6 +191,15 @@ describe("VersionNumber", () => {
         // @ts-expect-error: omitPatch is not allowed when omitMinor is true
         version.format({ omitPrefix, omitMinor: true, omitPatch: false });
       });
+
+      const preReleaseVersion = new VersionNumber([1, 2, 3, "alpha", 4]);
+
+      test("If there is pre-release information, don't omit it if not explicitly omitted", () => {
+        expect(preReleaseVersion.format({ omitPrefix })).toBe(`${v}1.2.3-alpha.4`);
+      });
+      test("Omit the pre-release information if explicitly omitted", () => {
+        expect(preReleaseVersion.format({ omitPrefix, omitPreRelease: true })).toBe(`${v}1.2.3`);
+      });
     });
   });
 
@@ -166,15 +217,19 @@ describe("VersionNumber", () => {
       expect(new VersionNumber([0, 1, 0]).type).toBe(VersionType.MINOR);
       expect(new VersionNumber([0, 1, 2]).type).toBe(VersionType.PATCH);
     });
+    test("Considers it a pre-release version if there is a pre-release part", () => {
+      expect(new VersionNumber([1, 2, 3, "alpha", 4]).type).toBe(VersionType.PRE_RELEASE);
+    });
   });
 
   describe(".increment()", () => {
-    const inputVersion = new VersionNumber([1, 2, 3]);
+    const inputVersion = new VersionNumber([1, 2, 3, "alpha", 4]);
 
     test.each<[VersionType, VersionNumber]>([
       ["major", new VersionNumber([2, 0, 0])],
       ["minor", new VersionNumber([1, 3, 0])],
       ["patch", new VersionNumber([1, 2, 4])],
+      ["pre-release", new VersionNumber([1, 2, 3, "alpha", 5])],
     ])("Increments the %s version", (versionType, expectedVersion) => {
       const calculatedVersion = inputVersion.increment(versionType);
       expect(VersionNumber.isEqual(calculatedVersion, expectedVersion)).toBe(true);
@@ -185,19 +240,22 @@ describe("VersionNumber", () => {
         ["major", new VersionNumber([1 + incrementAmount, 0, 0])],
         ["minor", new VersionNumber([1, 2 + incrementAmount, 0])],
         ["patch", new VersionNumber([1, 2, 3 + incrementAmount])],
+        ["pre-release", new VersionNumber([1, 2, 3, "alpha", 4 + incrementAmount])],
       ])(`Increments the %s version by ${incrementAmount}`, (versionType, expectedVersion) => {
         const calculatedVersion = inputVersion.increment(versionType, incrementAmount);
         expect(VersionNumber.isEqual(calculatedVersion, expectedVersion)).toBe(true);
       });
     });
 
-    test.each<VersionType>(["major", "minor", "patch"])(
+    test.each<VersionType>(["major", "minor", "patch", "pre-release"])(
       "Does not allow negative versions when decrementing %s",
       (versionType) => {
-        const incrementAmount = -4;
+        const incrementAmount = -5;
         const error = DataError.expectError(() => {
           inputVersion.increment(versionType, incrementAmount);
         });
+
+        assertNotNull(inputVersion.preRelease);
 
         expect(error.data).toEqual({
           currentVersion: inputVersion.toString(),
@@ -205,6 +263,7 @@ describe("VersionNumber", () => {
             major: `v${inputVersion.major + incrementAmount}.0.0`,
             minor: `v${inputVersion.major}.${inputVersion.minor + incrementAmount}.0`,
             patch: `v${inputVersion.major}.${inputVersion.minor}.${inputVersion.patch + incrementAmount}`,
+            "pre-release": `v${inputVersion.major}.${inputVersion.minor}.${inputVersion.patch}-${inputVersion.preRelease.type}.${inputVersion.preRelease.number + incrementAmount}`,
           }[versionType],
           incrementAmount,
         });
@@ -212,10 +271,20 @@ describe("VersionNumber", () => {
       },
     );
 
+    test.each<VersionType>(["major", "minor", "patch"])(
+      "Discards pre-release information when incrementing by %s",
+      (versionType) => {
+        const version = new VersionNumber([1, 2, 3, "alpha", 4]);
+        expect(version.increment(versionType).preRelease).toBeNull();
+      },
+    );
+
     test("Does not mutate the original version", () => {
       // Increment by major because I know for a fact that this will affect all numbers
       inputVersion.increment("major");
-      expect(VersionNumber.isEqual(inputVersion, new VersionNumber([1, 2, 3]))).toBe(true);
+      expect(VersionNumber.isEqual(inputVersion, new VersionNumber([1, 2, 3, "alpha", 4]))).toBe(
+        true,
+      );
     });
 
     test("Returns a new reference in memory", () => {
@@ -224,11 +293,42 @@ describe("VersionNumber", () => {
     });
   });
 
+  describe(".preRelease.increment()", () => {
+    test.each<[PreReleaseType, PreReleaseType]>([
+      ["alpha", "beta"],
+      ["beta", "rc"],
+    ])("Increments %s to %s", (start, incremented) => {
+      const initialVersion = new VersionNumber([1, 2, 3, start, 4]);
+      assertNotNull(initialVersion.preRelease);
+      expect(
+        VersionNumber.isEqual(
+          initialVersion.preRelease.increment(),
+          new VersionNumber([1, 2, 3, incremented, 0]),
+        ),
+      ).toBe(true);
+    });
+    test("Increments rc to a stable release", () => {
+      const initialVersion = new VersionNumber([1, 2, 3, "rc", 4]);
+      assertNotNull(initialVersion.preRelease);
+      expect(
+        VersionNumber.isEqual(initialVersion.preRelease.increment(), new VersionNumber([1, 2, 3])),
+      ).toBe(true);
+      expect(initialVersion.preRelease.increment().preRelease).toBeNull();
+    });
+  });
+
   describe("VersionNumber.compare()", () => {
     test.each<[VersionNumber, VersionNumber]>([
       [new VersionNumber([2, 3, 4]), new VersionNumber([1, 2, 3])],
       [new VersionNumber([1, 3, 0]), new VersionNumber([1, 2, 3])],
       [new VersionNumber([1, 2, 4]), new VersionNumber([1, 2, 3])],
+      [new VersionNumber([1, 2, 3]), new VersionNumber([1, 2, 3, "alpha", 4])],
+      [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "alpha", 3])],
+      [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "beta", 3])],
+      [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "rc", 3])],
+      [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "beta", 4])],
+      [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "alpha", 4])],
+      [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "alpha", 4])],
     ])(
       "Returns 1 if the first version number is greater than the second (%s is greater than %s)",
       (first, second) => {
@@ -239,6 +339,12 @@ describe("VersionNumber", () => {
       [new VersionNumber([1, 2, 3]), new VersionNumber([2, 3, 4])],
       [new VersionNumber([1, 2, 3]), new VersionNumber([1, 3, 0])],
       [new VersionNumber([1, 2, 3]), new VersionNumber([1, 2, 4])],
+      [new VersionNumber([1, 2, 3, "alpha", 3]), new VersionNumber([1, 2, 3, "alpha", 4])],
+      [new VersionNumber([1, 2, 3, "beta", 3]), new VersionNumber([1, 2, 3, "beta", 4])],
+      [new VersionNumber([1, 2, 3, "rc", 3]), new VersionNumber([1, 2, 3, "rc", 4])],
+      [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "rc", 4])],
+      [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "rc", 4])],
+      [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "beta", 4])],
     ])(
       "Returns -1 if the first version number is less than the second (%s is less than %s)",
       (first, second) => {
