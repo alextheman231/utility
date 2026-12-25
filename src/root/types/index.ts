@@ -1,5 +1,6 @@
 export { SortDirection } from "src/root/types/SortDirection";
 export { default as VersionNumber, zodVersionNumber } from "src/root/types/VersionNumber";
+export { PreReleaseType, preReleaseOrder } from "src/root/types/PreReleaseType";
 
 export type { ArrayElement } from "src/root/types/ArrayElement";
 export type { CallReturnType } from "src/root/types/CallReturnType";

@@ -14,6 +14,7 @@ export const VersionType = {
   MAJOR: "major",
   MINOR: "minor",
   PATCH: "patch",
+  PRE_RELEASE: "pre-release",
 } as const;
 
 export type VersionType = ObjectValue<typeof VersionType>;
