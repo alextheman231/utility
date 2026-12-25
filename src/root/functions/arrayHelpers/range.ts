@@ -1,4 +1,4 @@
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 /**
  * Creates an array of numbers within a given range.

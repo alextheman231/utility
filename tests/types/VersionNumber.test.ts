@@ -1,8 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { assertNotNull, VersionType } from "src/root/functions";
-import { PreReleaseType, VersionNumber } from "src/root/types";
-import { DataError } from "src/v6";
+import { DataError, PreReleaseType, VersionNumber } from "src/root/types";
 
 describe("VersionNumber", () => {
   describe("constructor", () => {

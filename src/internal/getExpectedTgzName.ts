@@ -2,8 +2,8 @@ import { execa } from "execa";
 import z from "zod";
 
 import { parseJsonFromStdout } from "src/internal";
+import DataError from "src/root/types/DataError";
 import { az } from "src/root/zod";
-import { DataError } from "src/v6";
 
 async function getExpectedTgzName(packagePath: string, packageManager: string): Promise<string> {
   const { stdout: rawPackedTgzData } = await execa({

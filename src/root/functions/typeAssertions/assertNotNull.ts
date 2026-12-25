@@ -1,6 +1,6 @@
 import type { NonNull } from "src/root/types";
 
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 /**
  * Asserts that a given input is not `null`, and throws a DataError if it does.

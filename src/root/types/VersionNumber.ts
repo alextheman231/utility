@@ -1,15 +1,15 @@
 import z from "zod";
 
+import { VERSION_NUMBER_REGEX } from "src/root/constants";
 import {
   assertNotUndefined,
   normaliseIndents,
   parseIntStrict,
   VersionType,
 } from "src/root/functions";
+import DataError from "src/root/types/DataError";
 import { preReleaseOrder, PreReleaseType } from "src/root/types/PreReleaseType";
 import { az } from "src/root/zod";
-import DataError from "src/v6/DataError";
-import VERSION_NUMBER_REGEX from "src/v6/VERSION_NUMBER_REGEX";
 
 /**
  * Options to apply to the stringification of the version number.

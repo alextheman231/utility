@@ -1,7 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { assertNotNullable } from "src/root";
-import { DataError } from "src/v6";
+import { assertNotNullable, DataError } from "src/root";
 
 function assignStringForTest(input: string): string | null | undefined {
   return input;

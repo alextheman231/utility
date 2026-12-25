@@ -2,7 +2,7 @@ import type { ZodError, ZodSafeParseResult, ZodType } from "zod";
 
 import z from "zod";
 
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 export interface ZodParsingErrorData {
   input: unknown;

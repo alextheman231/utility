@@ -17,7 +17,7 @@ import {
 import omitProperties from "src/root/functions/objectHelpers/omitProperties";
 import parseBoolean from "src/root/functions/parsers/parseBoolean";
 import normaliseIndents from "src/root/functions/taggedTemplate/normaliseIndents";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 import utilityPackageInfo from "package.json" with { type: "json" };
 import tsConfig from "tsconfig.json" with { type: "json" };

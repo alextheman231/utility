@@ -1,4 +1,4 @@
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 /**
  * Takes a stringly-typed boolean and converts it to an actual boolean type.

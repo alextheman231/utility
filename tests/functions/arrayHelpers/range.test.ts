@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import range from "src/root/functions/arrayHelpers/range";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 describe("range", () => {
   describe("Positive step sizes", () => {

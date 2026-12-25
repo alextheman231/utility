@@ -2,8 +2,8 @@ import type { ObjectValue } from "src/root/types";
 
 import z from "zod";
 
+import DataError from "src/root/types/DataError";
 import { az } from "src/root/zod";
-import { DataError } from "src/v6";
 
 /**
  * Represents the three common software version types.

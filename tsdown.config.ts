@@ -27,14 +27,6 @@ const config: Array<UserConfig> = [
   {
     clean: true,
     dts: true,
-    entry: ["src/v6/index.ts"],
-    fixedExtension: false,
-    format: ["esm", "cjs"],
-    outDir: "dist/v6",
-  },
-  {
-    clean: true,
-    dts: true,
     entry: ["src/temporal/index.ts"],
     fixedExtension: false,
     format: ["esm", "cjs"],

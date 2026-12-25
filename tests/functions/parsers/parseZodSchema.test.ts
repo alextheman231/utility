@@ -3,8 +3,8 @@ import type { ZodParsingErrorData } from "src/root/zod/_parseZodSchema";
 import { describe, expect, test } from "vitest";
 import z from "zod";
 
+import DataError from "src/root/types/DataError";
 import { az } from "src/root/zod";
-import { DataError } from "src/v6";
 
 describe("az.with().parse()", () => {
   test("Returns the data if data is valid according to Zod schema", () => {

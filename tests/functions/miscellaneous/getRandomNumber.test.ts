@@ -1,7 +1,7 @@
 import { describe, expect, test, vitest } from "vitest";
 
 import getRandomNumber from "src/root/functions/miscellaneous/getRandomNumber";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 describe("getRandomNumber", () => {
   test("Returns an integer", () => {
