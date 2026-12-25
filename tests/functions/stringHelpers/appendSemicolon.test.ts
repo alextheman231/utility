@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { normaliseIndents } from "src/root";
 import appendSemicolon from "src/root/functions/stringHelpers/appendSemicolon";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 describe("appendSemicolon", () => {
   test("Appends a semicolon to the end of string if not present", () => {

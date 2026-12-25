@@ -1,6 +1,6 @@
 /* oxlint-disable typescript/no-base-to-string -- It can be avoided but I will refactor later. */
 import { isNonNullableObject } from "src/root/functions/typeAssertions";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 export type FormDataNullableResolutionStrategy = "stringify" | "empty" | "omit";
 export type FormDataArrayResolutionStrategy = "stringify" | "multiple";

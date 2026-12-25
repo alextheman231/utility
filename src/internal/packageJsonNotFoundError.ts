@@ -1,5 +1,5 @@
 import getPackageJsonPath from "src/internal/getPackageJsonPath";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 export interface PackageJsonNotFoundErrorPayload {
   packagePath: string;

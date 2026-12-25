@@ -1,8 +1,7 @@
 import type Decimal from "decimal.js";
 import type { ZodCoercedDate, ZodCoercedNumber, ZodType } from "zod";
 
-import type { VersionNumber } from "src/root/types";
-import type { DataError } from "src/v6";
+import type { DataError, VersionNumber } from "src/root/types";
 
 import z from "zod";
 

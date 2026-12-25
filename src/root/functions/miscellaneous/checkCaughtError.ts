@@ -1,4 +1,4 @@
-import type CodeError from "src/v6/CodeError";
+import type CodeError from "src/root/types/CodeError";
 
 import { normaliseIndents } from "src/root";
 

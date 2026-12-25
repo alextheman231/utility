@@ -1,4 +1,4 @@
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 /**
  * Asserts that a given input is not `undefined` or `null`, and throws a DataError if it does.

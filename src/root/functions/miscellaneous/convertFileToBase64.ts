@@ -1,5 +1,5 @@
 /* oxlint-disable unicorn/prefer-add-event-listener -- Is worth addressing this at some point but would require a larger refactor that I'd like to do some other time. */
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 /**
  * Asynchronously converts a file to a base 64 string

@@ -1,6 +1,6 @@
 import type { z, ZodError, ZodType } from "zod";
 
-import type { DataError } from "src/v6";
+import type { DataError } from "src/root/types";
 
 import _parseZodSchema from "src/root/zod/_parseZodSchema";
 

@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { randomUUID } from "node:crypto";
 
 import parseUUID from "src/root/functions/parsers/parseUUID";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 describe("parseUUID", () => {
   test("Return the UUID if it is valid", () => {

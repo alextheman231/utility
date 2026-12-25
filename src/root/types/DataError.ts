@@ -1,8 +1,8 @@
-import type { ExpectErrorOptions } from "src/v6/checkCaughtError";
+import type { ExpectErrorOptions } from "src/root/functions/miscellaneous/checkCaughtError";
 
 import { containsKeys, isNonNullableObject } from "src/root";
-import checkCaughtError from "src/v6/checkCaughtError";
-import CodeError from "src/v6/CodeError";
+import checkCaughtError from "src/root/functions/miscellaneous/checkCaughtError";
+import CodeError from "src/root/types/CodeError";
 
 /**
  * Represents errors you may get that may've been caused by a specific piece of data.

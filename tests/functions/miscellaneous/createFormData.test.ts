@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { createFormData } from "src/root/functions";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 describe("createFormData", () => {
   test("Creates FormData given an object", () => {

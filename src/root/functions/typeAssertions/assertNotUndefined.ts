@@ -1,6 +1,6 @@
 import type { NonUndefined } from "src/root/types";
 
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 /**
  * Asserts that a given input is not `undefined`, and throws a DataError if it does.

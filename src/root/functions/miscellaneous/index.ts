@@ -1,3 +1,4 @@
+export { default as checkCaughtError } from "src/root/functions/miscellaneous/checkCaughtError";
 export { default as convertFileToBase64 } from "src/root/functions/miscellaneous/convertFileToBase64";
 export { default as createFormData } from "src/root/functions/miscellaneous/createFormData";
 export { default as getRandomNumber } from "src/root/functions/miscellaneous/getRandomNumber";

@@ -1,7 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { assertNotUndefined } from "src/root";
-import { DataError } from "src/v6";
+import { assertNotUndefined, DataError } from "src/root";
 
 function assignStringForTest(input: string): string | undefined {
   return input;

@@ -1,7 +1,6 @@
-import type { ExpectErrorOptions } from "src/v6/checkCaughtError";
+import type { ExpectErrorOptions } from "src/root/functions/miscellaneous/checkCaughtError";
 
-import { containsKeys } from "src/root/functions";
-import checkCaughtError from "src/v6/checkCaughtError";
+import { checkCaughtError, containsKeys } from "src/root/functions";
 
 export interface CodeErrorStatic<ErrorCode extends string = string> {
   name: string;

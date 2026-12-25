@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import { FILE_PATH_REGEX } from "src/root/constants";
-import { DataError } from "src/v6";
+import DataError from "src/root/types/DataError";
 
 export interface FilePathData {
   /** The file path without the final part. */

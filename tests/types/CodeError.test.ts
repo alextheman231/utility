@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { CodeError } from "src/v6";
+import { CodeError } from "src/root";
 
 describe("CodeError", () => {
   test("Takes an error with the given data", () => {
