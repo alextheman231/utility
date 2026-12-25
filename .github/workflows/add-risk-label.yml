@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   add-risk-label:
-    uses: alextheman231/github-actions/.github/workflows/add-risk-label.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/add-risk-label.yml@ce30658408b93fc54ba8f2cb935eb7ddab39f313 # v14.9.3
     permissions:
       pull-requests: write
     with:
