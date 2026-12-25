@@ -1,8 +1,13 @@
 import z from "zod";
 
-import { VERSION_NUMBER_REGEX } from "src/root/constants";
-import { normaliseIndents, parseIntStrict, VersionType } from "src/root/functions";
+import {
+  assertNotUndefined,
+  normaliseIndents,
+  parseIntStrict,
+  VersionType,
+} from "src/root/functions";
 import { DataError } from "src/v6";
+import VERSION_NUMBER_REGEX from "src/v6/VERSION_NUMBER_REGEX";
 
 /**
  * Options to apply to the stringification of the version number.
@@ -55,22 +60,23 @@ class VersionNumber {
       this.minor = input.minor;
       this.patch = input.patch;
     } else if (typeof input === "string") {
-      if (!VERSION_NUMBER_REGEX.test(input)) {
+      const result = VERSION_NUMBER_REGEX.exec(input);
+
+      if (result === null) {
         throw new DataError(
           { input },
           "INVALID_VERSION",
           `"${input}" is not a valid version number. Version numbers must be of the format "X.Y.Z" or "vX.Y.Z", where X, Y, and Z are non-negative integers.`,
         );
       }
-      const nonPrefixedString = VersionNumber.formatString(input, { omitPrefix: true });
 
-      const [major, minor, patch] = nonPrefixedString.split(".").map((number) => {
-        return parseIntStrict(number);
-      });
+      assertNotUndefined(result.groups);
 
-      this.major = major;
-      this.minor = minor;
-      this.patch = patch;
+      const { major, minor, patch } = result.groups;
+
+      this.major = parseIntStrict(major);
+      this.minor = parseIntStrict(minor);
+      this.patch = parseIntStrict(patch);
     } else if (Array.isArray(input)) {
       if (input.length !== 3) {
         throw new DataError({ input }, "INVALID_LENGTH", VersionNumber.NON_NEGATIVE_TUPLE_ERROR);
