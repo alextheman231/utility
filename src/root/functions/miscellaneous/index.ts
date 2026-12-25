@@ -19,3 +19,4 @@ export type {
   CreateFormDataOptionsUndefinedOrNullResolution,
 } from "src/root/functions/miscellaneous/createFormData";
 export type { StringListToArrayOptions } from "src/root/functions/miscellaneous/stringListToArray";
+export type { ExpectErrorOptions } from "src/root/functions/miscellaneous/checkCaughtError";
