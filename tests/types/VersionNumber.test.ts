@@ -292,7 +292,7 @@ describe("VersionNumber", () => {
     });
   });
 
-  describe(".preRelease.increment()", () => {
+  describe(".preRelease.advance()", () => {
     test.each<[PreReleaseType, PreReleaseType]>([
       ["alpha", "beta"],
       ["beta", "rc"],
@@ -301,7 +301,7 @@ describe("VersionNumber", () => {
       assertNotNull(initialVersion.preRelease);
       expect(
         VersionNumber.isEqual(
-          initialVersion.preRelease.increment(),
+          initialVersion.preRelease.advance(),
           new VersionNumber([1, 2, 3, incremented, 0]),
         ),
       ).toBe(true);
@@ -310,9 +310,9 @@ describe("VersionNumber", () => {
       const initialVersion = new VersionNumber([1, 2, 3, "rc", 4]);
       assertNotNull(initialVersion.preRelease);
       expect(
-        VersionNumber.isEqual(initialVersion.preRelease.increment(), new VersionNumber([1, 2, 3])),
+        VersionNumber.isEqual(initialVersion.preRelease.advance(), new VersionNumber([1, 2, 3])),
       ).toBe(true);
-      expect(initialVersion.preRelease.increment().preRelease).toBeNull();
+      expect(initialVersion.preRelease.advance().preRelease).toBeNull();
     });
   });
 
