@@ -29,22 +29,53 @@ const az = {
   decimal: (): ZodType<Decimal> => {
     return zodDecimal;
   },
+  /**
+   * Perform operations based on a given schema.
+   *
+   * @template SchemaType - The Zod schema type.
+   *
+   * @param schema - The schema to use.
+   *
+   * @returns An object containing methods to act on the input schema.
+   */
   with: <SchemaType extends ZodType>(schema: SchemaType) => {
     return {
+      /**
+       * An alternative to zodSchema.parse() that can be used to strictly parse Zod schemas.
+       *
+       * NOTE: Use `parseZodSchemaAsync` if your schema includes an asynchronous function.
+       *
+       * @template ErrorType - The type of error to throw on invalid data.
+       *
+       * @param input - The data to parse.
+       * @param onError - A custom error to throw on invalid data (defaults to `DataError`). May either be the error itself, or a function that returns the error or nothing. If nothing is returned, the default error is thrown instead.
+       *
+       * @throws {DataErrorCode} If the given data cannot be parsed according to the schema.
+       *
+       * @returns The parsed data from the Zod schema.
+       */
       parse: <ErrorType extends Error = DataError>(
         input: unknown,
         error?: AzParsingErrorHandler<ErrorType>,
-        // oxlint-disable-next-line typescript/no-deprecated -- This wrapper needs the base implementation to work. The base parseZodSchema will be demoted to a non-exported internal function in v6.
       ): ReturnType<typeof parseZodSchema<SchemaType, ErrorType>> => {
-        // oxlint-disable-next-line typescript/no-deprecated -- This wrapper needs the base implementation to work. The base parseZodSchema will be demoted to a non-exported internal function in v6.
         return parseZodSchema<SchemaType, ErrorType>(schema, input, error);
       },
+      /**
+       * An alternative function to zodSchema.parseAsync() that can be used to strictly parse asynchronous Zod schemas.
+       *
+       * @template ErrorType - The type of error to throw on invalid data.
+       *
+       * @param input - The data to parse.
+       * @param onError - A custom error to throw on invalid data (defaults to `DataError`). May either be the error itself, or a function that returns the error or nothing. If nothing is returned, the default error is thrown instead.
+       *
+       * @throws {DataError} If the given data cannot be parsed according to the schema.
+       *
+       * @returns The parsed data from the Zod schema.
+       */
       parseAsync: async <ErrorType extends Error = DataError>(
         input: unknown,
         error?: AzParsingErrorHandler<ErrorType>,
-        // oxlint-disable-next-line typescript/no-deprecated -- This wrapper is expected to replace this implementation. The base parseZodSchemaAsync will be demoted to a non-exported internal function in v6.
       ): ReturnType<typeof parseZodSchemaAsync<SchemaType, ErrorType>> => {
-        // oxlint-disable-next-line typescript/no-deprecated -- This wrapper is expected to replace this implementation. The base parseZodSchemaAsync will be demoted to a non-exported internal function in v6.
         return await parseZodSchemaAsync<SchemaType, ErrorType>(schema, input, error);
       },
     };
