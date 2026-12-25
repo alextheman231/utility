@@ -47,41 +47,6 @@ describe("VersionNumber", () => {
       );
       expect(error.data.input).toBe("hello");
     });
-    describe("VersionNumber.isEqual()", () => {
-      test("Considers the same instance of VersionNumber to be equal", () => {
-        const version = new VersionNumber([1, 2, 3]);
-        expect(VersionNumber.isEqual(version, version)).toBe(true);
-      });
-      test("Considers two different instances with matching version numbers to be equal", () => {
-        const firstVersion = new VersionNumber([1, 2, 3]);
-        const secondVersion = new VersionNumber([1, 2, 3]);
-        expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(true);
-        // Test the other way for commutativity
-        expect(VersionNumber.isEqual(secondVersion, firstVersion)).toBe(true);
-      });
-      test("Considers differences instances that were initialised in different ways but resolve to the same version to be equal", () => {
-        const versions = [
-          new VersionNumber([1, 2, 3]),
-          new VersionNumber("1.2.3"),
-          new VersionNumber("v1.2.3"),
-          new VersionNumber(new VersionNumber([1, 2, 3])),
-        ];
-
-        // Test all permutations
-        for (const outerVersion of versions) {
-          for (const innerVersion of versions) {
-            expect(VersionNumber.isEqual(outerVersion, innerVersion)).toBe(true);
-          }
-        }
-      });
-      test("Considers two different instances that are actually different to be different", () => {
-        const firstVersion = new VersionNumber([1, 2, 3]);
-        const secondVersion = new VersionNumber([4, 5, 6]);
-
-        expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(false);
-        expect(VersionNumber.isEqual(secondVersion, firstVersion)).toBe(false);
-      });
-    });
     test.each<[string, Array<unknown>, string]>([
       ["does not contain numbers", ["hello", "there", "world"], "INTEGER_PARSING_ERROR"],
       ["contains too many numbers", [1, 2, 3, 4], "INVALID_LENGTH"],
@@ -102,6 +67,42 @@ describe("VersionNumber", () => {
       });
       expect(error.data.input).toBe(true);
       expect(error.code).toBe("INVALID_INPUT");
+    });
+  });
+
+  describe("VersionNumber.isEqual()", () => {
+    test("Considers the same instance of VersionNumber to be equal", () => {
+      const version = new VersionNumber([1, 2, 3]);
+      expect(VersionNumber.isEqual(version, version)).toBe(true);
+    });
+    test("Considers two different instances with matching version numbers to be equal", () => {
+      const firstVersion = new VersionNumber([1, 2, 3]);
+      const secondVersion = new VersionNumber([1, 2, 3]);
+      expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(true);
+      // Test the other way for commutativity
+      expect(VersionNumber.isEqual(secondVersion, firstVersion)).toBe(true);
+    });
+    test("Considers differences instances that were initialised in different ways but resolve to the same version to be equal", () => {
+      const versions = [
+        new VersionNumber([1, 2, 3]),
+        new VersionNumber("1.2.3"),
+        new VersionNumber("v1.2.3"),
+        new VersionNumber(new VersionNumber([1, 2, 3])),
+      ];
+
+      // Test all permutations
+      for (const outerVersion of versions) {
+        for (const innerVersion of versions) {
+          expect(VersionNumber.isEqual(outerVersion, innerVersion)).toBe(true);
+        }
+      }
+    });
+    test("Considers two different instances that are actually different to be different", () => {
+      const firstVersion = new VersionNumber([1, 2, 3]);
+      const secondVersion = new VersionNumber([4, 5, 6]);
+
+      expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(false);
+      expect(VersionNumber.isEqual(secondVersion, firstVersion)).toBe(false);
     });
   });
 
