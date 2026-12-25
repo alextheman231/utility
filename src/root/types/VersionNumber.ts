@@ -84,15 +84,15 @@ class PreReleaseDataClass {
   }
 
   /**
-   * Increments the pre-release version type, according to the following:
+   * Advances the pre-release version type, according to the following:
    *
-   * - `alpha` gets incremented to `beta`.
-   * - `beta` gets incremented to `rc`.
-   * - `rc` gets incremented to `patch`, and is therefore considered stable.
+   * - `alpha` gets advanced to `beta`.
+   * - `beta` gets advanced to `rc`.
+   * - `rc` gets advanced to `patch`, and is therefore considered stable.
    *
-   * @returns A new `VersionNumber` instance with the increment applied.
+   * @returns A new `VersionNumber` instance with the advancement applied.
    */
-  public increment(): VersionNumber {
+  public advance(): VersionNumber {
     switch (this.type) {
       case "alpha": {
         return new VersionNumber([this.#major, this.#minor, this.#patch, "beta", 0]);
