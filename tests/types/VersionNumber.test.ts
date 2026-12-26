@@ -354,8 +354,11 @@ describe("VersionNumber", () => {
       [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "alpha", 3])],
       [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "beta", 3])],
       [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "rc", 3])],
+      [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "next", 4])],
       [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "beta", 4])],
       [new VersionNumber([1, 2, 3, "rc", 4]), new VersionNumber([1, 2, 3, "alpha", 4])],
+      [new VersionNumber([1, 2, 3, "next", 4]), new VersionNumber([1, 2, 3, "beta", 4])],
+      [new VersionNumber([1, 2, 3, "next", 4]), new VersionNumber([1, 2, 3, "alpha", 4])],
       [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "alpha", 4])],
     ])(
       "Returns 1 if the first version number is greater than the second (%s is greater than %s)",
@@ -370,8 +373,11 @@ describe("VersionNumber", () => {
       [new VersionNumber([1, 2, 3, "alpha", 3]), new VersionNumber([1, 2, 3, "alpha", 4])],
       [new VersionNumber([1, 2, 3, "beta", 3]), new VersionNumber([1, 2, 3, "beta", 4])],
       [new VersionNumber([1, 2, 3, "rc", 3]), new VersionNumber([1, 2, 3, "rc", 4])],
+      [new VersionNumber([1, 2, 3, "next", 4]), new VersionNumber([1, 2, 3, "rc", 4])],
       [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "rc", 4])],
       [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "rc", 4])],
+      [new VersionNumber([1, 2, 3, "beta", 4]), new VersionNumber([1, 2, 3, "next", 4])],
+      [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "next", 4])],
       [new VersionNumber([1, 2, 3, "alpha", 4]), new VersionNumber([1, 2, 3, "beta", 4])],
     ])(
       "Returns -1 if the first version number is less than the second (%s is less than %s)",
