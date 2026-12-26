@@ -98,6 +98,9 @@ class PreReleaseDataClass {
         return new VersionNumber([this.#major, this.#minor, this.#patch, "beta", 0]);
       }
       case "beta": {
+        return new VersionNumber([this.#major, this.#minor, this.#patch, "next", 0]);
+      }
+      case "next": {
         return new VersionNumber([this.#major, this.#minor, this.#patch, "rc", 0]);
       }
       case "rc": {
@@ -150,7 +153,7 @@ class VersionNumber {
         throw new DataError(
           { input },
           "INVALID_VERSION",
-          `"${input}" is not a valid version number. Version numbers must be of the format "X.Y.Z", "vX.Y.Z", "X.Y.Z-(alpha|beta|rc).A", or "vX.Y.Z-(alpha|beta|rc).A" where X, Y, Z, and A are non-negative integers.`,
+          `"${input}" is not a valid version number. Version numbers must be of the format "X.Y.Z", "vX.Y.Z", "X.Y.Z-(${Object.values(PreReleaseType).join("|")}).A", or "vX.Y.Z-(${Object.values(PreReleaseType).join("|")}).A" where X, Y, Z, and A are non-negative integers.`,
         );
       }
 

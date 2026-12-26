@@ -295,7 +295,8 @@ describe("VersionNumber", () => {
   describe(".preRelease.advance()", () => {
     test.each<[PreReleaseType, PreReleaseType]>([
       ["alpha", "beta"],
-      ["beta", "rc"],
+      ["beta", "next"],
+      ["next", "rc"],
     ])("Increments %s to %s", (start, incremented) => {
       const initialVersion = new VersionNumber([1, 2, 3, start, 4]);
       assertNotNull(initialVersion.preRelease);
