@@ -145,6 +145,14 @@ describe("VersionNumber", () => {
       expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(false);
       expect(VersionNumber.isEqual(secondVersion, firstVersion)).toBe(false);
     });
+    test("Can be used as an instance method", () => {
+      const firstVersion = new VersionNumber([1, 2, 3]);
+      const secondVersion = new VersionNumber([1, 2, 3]);
+      const thirdVersion = new VersionNumber([4, 5, 6]);
+
+      expect(firstVersion.isEqual(secondVersion)).toBe(true);
+      expect(firstVersion.isEqual(thirdVersion)).toBe(false);
+    });
   });
 
   describe(".toString()", () => {
