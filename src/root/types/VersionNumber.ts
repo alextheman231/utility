@@ -65,7 +65,7 @@ export interface StableReleaseData {
 }
 
 class PreReleaseDataClass {
-  /** The pre-release type. Can be one of `alpha`, `beta`, or `rc`. */
+  /** The pre-release type. Can be one of `alpha`, `beta`, `next`, or `rc`. */
   public readonly type: PreReleaseType;
   /** The pre-release number. */
   public readonly number: number;
