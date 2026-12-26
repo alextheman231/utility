@@ -145,6 +145,22 @@ describe("VersionNumber", () => {
       expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(false);
       expect(VersionNumber.isEqual(secondVersion, firstVersion)).toBe(false);
     });
+    test("Considers two different instances with the same stable numbers and pre-release information to be the same", () => {
+      const firstVersion = new VersionNumber([1, 2, 3, "alpha", 4]);
+      const secondVersion = new VersionNumber([1, 2, 3, "alpha", 4]);
+
+      expect(VersionNumber.isEqual(firstVersion, secondVersion)).toBe(true);
+    });
+    test("Considers two different instances with the same stable numbers but differing pre-release information to not be the same", () => {
+      const firstPreReleaseVersion = new VersionNumber([1, 2, 3, "alpha", 4]);
+      const secondPreReleaseVersion = new VersionNumber([1, 2, 3, "beta", 4]);
+      const thirdPreReleaseVersion = new VersionNumber([1, 2, 3, "alpha", 5]);
+      const stableVersion = new VersionNumber([1, 2, 3]);
+
+      expect(VersionNumber.isEqual(firstPreReleaseVersion, secondPreReleaseVersion)).toBe(false);
+      expect(VersionNumber.isEqual(firstPreReleaseVersion, thirdPreReleaseVersion)).toBe(false);
+      expect(VersionNumber.isEqual(firstPreReleaseVersion, stableVersion)).toBe(false);
+    });
     test("Can be used as an instance method", () => {
       const firstVersion = new VersionNumber([1, 2, 3]);
       const secondVersion = new VersionNumber([1, 2, 3]);
