@@ -314,7 +314,7 @@ class VersionNumber {
     return 0;
   }
   /**
-   * Checks if the provided version numbers have the exact same major, minor, and patch numbers.
+   * Checks if the provided version numbers have the exact same major, minor, and patch numbers, and pre-release information.
    *
    * @param first - The first version number to compare.
    * @param second - The second version number to compare.
@@ -323,6 +323,17 @@ class VersionNumber {
    */
   public static isEqual(first: VersionNumber, second: VersionNumber): boolean {
     return VersionNumber.compare(first, second) === 0;
+  }
+
+  /**
+   * Checks if the provided version number has the exact same major, minor, and patch numbers, and pre-release information as the current instance.
+   *
+   * @param comparator - The `VersionNumber` to compare against.
+   *
+   * @returns `true` if the provided version numbers have exactly the same major, minor, and patch numbers, and returns `false` otherwise.
+   */
+  public isEqual(comparator: VersionNumber): boolean {
+    return VersionNumber.isEqual(this, comparator);
   }
 
   /**
