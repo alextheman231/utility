@@ -152,6 +152,10 @@ describe("VersionNumber", () => {
       const version = new VersionNumber([1, 2, 3]);
       expect(version.toString()).toBe("v1.2.3");
     });
+    test("Includes the pre-release version part if it exists", () => {
+      const version = new VersionNumber([1, 2, 3, "alpha", 4]);
+      expect(version.toString()).toBe("v1.2.3-alpha.4");
+    });
     test("Implemented in a [Symbol.toPrimitive] method to allow it to nicely be coerced to the right string", () => {
       const version = new VersionNumber([1, 2, 3]);
       expect(`Version: ${version}`).toBe("Version: v1.2.3");
