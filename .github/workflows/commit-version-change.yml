@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@ce30658408b93fc54ba8f2cb935eb7ddab39f313 # v14.9.3
+    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
       version-type: major
@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@ce30658408b93fc54ba8f2cb935eb7ddab39f313 # v14.9.3
+    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
       version-type: minor
@@ -37,7 +37,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@ce30658408b93fc54ba8f2cb935eb7ddab39f313 # v14.9.3
+    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
       version-type: patch
