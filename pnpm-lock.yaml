@@ -244,8 +244,8 @@ importers:
         specifier: npm:typedoc-ts7@0.28.21
         version: typedoc-ts7@0.28.21
       typedoc-plugin-markdown:
-        specifier: 4.14.1
-        version: 4.14.1(typedoc-ts7@0.28.21)
+        specifier: 4.14.2
+        version: 4.14.2(typedoc-ts7@0.28.21)
       typedoc-rhineai-theme:
         specifier: 1.2.0
         version: 1.2.0(typedoc-ts7@0.28.21)
@@ -2280,8 +2280,8 @@ packages:
     resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
     engines: {node: '>=20'}
 
-  typedoc-plugin-markdown@4.14.1:
-    resolution: {integrity: sha512-24XX0oqyBsjBIBNoSH4wbgQkouci/CmgmO1ZBSaVkrcflqXFL2PQ5zFOpkz+Ewow5xQ3q2You+wrcmilNepRKg==}
+  typedoc-plugin-markdown@4.14.2:
+    resolution: {integrity: sha512-noG7LyB7a9pv88DaGINvEg74wrc2SEMKntANgt8eI5siykGn+68YR5kb42Xflfd7eojNTTu6idPmPPdhV2IoIw==}
     engines: {node: '>= 18'}
     peerDependencies:
       typedoc: 0.28.x
@@ -4207,7 +4207,7 @@ snapshots:
     dependencies:
       tagged-tag: 1.0.0
 
-  typedoc-plugin-markdown@4.14.1(typedoc-ts7@0.28.21):
+  typedoc-plugin-markdown@4.14.2(typedoc-ts7@0.28.21):
     dependencies:
       typedoc: typedoc-ts7@0.28.21
 
